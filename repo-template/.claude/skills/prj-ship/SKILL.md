@@ -15,7 +15,7 @@ description: Ворота задачи в свежей сессии — полн
    По триггерам: `bug-hunter` (потоки, жизненный цикл, внешние процессы), `ui-critic` (видимый UI).
    Круги 2+ — ревьюеры смотрят только изменения после прошлого круга.
 5. Каждую находку уровня BLOCKER — исправить и записать:
-   `scripts/metrics.sh event <ID> gate_round finding=<ревьюер>:<уровень>:<тема>`. Тема — одно слово
+   `scripts/metrics.sh event <ID> finding finding=<ревьюер>:<уровень>:<тема>`. Тема — одно слово
    (threading, leak, l10n, spec-gap …): по ней ретро находит повторы для храповика.
 6. Кругов больше `MAX_GATE_ROUNDS` (`.claude/harness/config.sh`) — ЭСКАЛАЦИЯ.
 7. Всё зелёное: `git switch <интеграционная>`, `git merge --no-ff agent/<ID>-<slug>`, `scripts/verify.sh quick`,

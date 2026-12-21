@@ -4,8 +4,8 @@ A starter kit for building software with autonomous Claude Code agents, where on
 agents write most of the code. I put it together after building a product of my own this way. The product is closed,
 so nothing specific to it is in here. What is left is the method and the templates.
 
-The documents are in Russian (my working language). This README is an English overview. `README.ru.md` is the
-original setup guide.
+The documents are written in Russian (my working language); a full English translation is in `en/` (start with
+`en/README.md`). This README is a short overview. `README.ru.md` is the original setup guide.
 
 ## The idea in four rules
 
@@ -73,12 +73,14 @@ Hooks and scripts in `repo-template/`:
 
 ## How to use it
 
-1. Put `project-instructions.md` into the instructions of a Claude Project and add files `01`–`09` as project
-   knowledge.
+1. Put `project-instructions.md` (or `en/project-instructions.md`) into the instructions of a Claude Project and add
+   files `01`–`09` (or their versions from `en/`) as project knowledge.
 2. When there is a repository, copy only what the current stage needs (the table in `02-operating-system.md`): a
    prototype starts with a 20–40 line `CLAUDE.md`, the task template, one verify command and a backup. Reviewers, the
    bus and the feature map come later, when a failure calls for them.
-3. Fill in the `<…>` placeholders. Nothing here is meant to be copied in full on day one.
+3. For English Markdown in the repository, copy the same files from `en/repo-template/` on top of `repo-template/`.
+   Scripts and hooks are shared by both languages.
+4. Fill in the `<…>` placeholders. Nothing here is meant to be copied in full on day one.
 
 ## License
 

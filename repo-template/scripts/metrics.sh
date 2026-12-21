@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Метрики задач — данные для храповика и ретро раз в 5 задач.
 #   scripts/metrics.sh event <ID> <событие> [ключ=значение ...]
-#     события: impl_start | review | gate_round | gate_pass | escalation | done
+#     события: impl_start | review | gate_round | finding | gate_pass | escalation | done
 #     ключи:   round=2 finding=code-reviewer:BLOCKER:threading tokens=123000 cost_usd=1.8 model=sonnet
+#     (находка — отдельное событие finding, чтобы не считаться кругом ворот)
 #   scripts/metrics.sh report [N]   — сводка по последним N задачам (по умолчанию 10)
 # Файл на задачу — docs/metrics/<ID>.jsonl: коммитится с задачей, параллельные ветки не конфликтуют.
 set -u
