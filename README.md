@@ -35,7 +35,7 @@ original setup guide.
 | `07-tokens-speed-tools.md` | Token and time costs, what helped and what did not, a filter for new tools |
 | `08-ops-security-backup.md` | Session safety, secrets, environment, GitHub backup |
 | `09-ideas-log.md` | Every outside idea that was considered, with the decision and the reason |
-| `repo-template/` | Files for a new repository: a `CLAUDE.md` skeleton, task template, message bus, feature map, six agents, backup script |
+| `repo-template/` | A working harness for a new repository: `CLAUDE.md` skeleton and `AGENTS.md` (for Codex/Cursor), task template, safety hooks, implementation and gate skills, `scripts/verify.sh`, harness patches, escalation to the bus, task metrics, parallel worktrees, reviewer evals, CI, an isolated `.devcontainer/` with an egress allowlist, six agents, backup script |
 
 The agents in `repo-template/.claude/agents/`:
 
@@ -47,6 +47,20 @@ The agents in `repo-template/.claude/agents/`:
 | `ui-critic` | Walks the quality bar over screenshots and code |
 | `precheck` | Cheap first pass before the expensive gate |
 | `scout` | Pulls the relevant lines out of big files and logs instead of reading them whole |
+
+Hooks and scripts in `repo-template/`:
+
+| File | Job |
+|---|---|
+| `.claude/hooks/guard-bash.sh` | Blocks force push, push to the release branch, deleting tags or other people's branches, risky `rm`, reading secrets, `curl \| sh`, editing the harness through the shell |
+| `.claude/hooks/protect-paths.sh` | Blocks Edit/Write on paths listed in `.claude/harness/protected-paths.txt` |
+| `.claude/hooks/stop-verify.sh` | Runs the quick check before the agent ends a turn on an `agent/*` branch |
+| `scripts/verify.sh` | The single source of truth for "done": quick/full, lock, JSON result and history |
+| `scripts/metrics.sh` | Task events and a retro report: first-pass gate rate, rounds, escalations, cost, repeated findings |
+| `scripts/worktree.sh` | One git worktree per task for parallel work |
+| `scripts/run-evals.sh` | Runs reviewers headless on cases with known answers |
+| `scripts/apply-harness-patch.sh` | The owner applies agent-prepared harness changes after a hash check and a verify run |
+| `.devcontainer/` | Container for unattended sessions: only the repo is mounted, outbound network closed except an allowlist |
 
 ## A few numbers behind the rules
 

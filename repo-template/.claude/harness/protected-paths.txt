@@ -1,0 +1,13 @@
+# Пути, которые агент не правит инструментами Edit/Write (шаблоны bash, от корня репозитория).
+# Меняются только патчем владельца: harness-patches/<ID>/ + scripts/apply-harness-patch.sh.
+.claude/*
+CLAUDE.md
+AGENTS.md
+.mcp.json
+.github/*
+.devcontainer/*
+scripts/verify.sh
+scripts/apply-harness-patch.sh
+harness-evals/cases/*
+# Защищённая зона продукта (заполнить):
+# src/<зона>/*

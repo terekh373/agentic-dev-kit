@@ -1,0 +1,11 @@
+# Домены, куда агенту можно ходить. Каждая строка — сознательное решение; новая — патчем владельца.
+# GitHub добавляется автоматически из api.github.com/meta.
+api.anthropic.com
+statsig.anthropic.com
+sentry.io
+registry.npmjs.org
+# Стек проекта (раскомментировать нужное):
+# api.nuget.org
+# pypi.org
+# files.pythonhosted.org
+# learn.microsoft.com

@@ -1,0 +1,25 @@
+// Изолированная среда для автономных сессий на своей машине (см. 08 «Изоляция и секреты»).
+// Агент видит только репозиторий; домашняя папка, ~/.ssh, облачные ключи хоста не монтируются.
+// Сеть — только белый список из allowlist.txt (init-firewall.sh, по умолчанию всё закрыто).
+{
+  "name": "<prj>-agent",
+  "build": { "dockerfile": "Dockerfile" },
+  "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"],
+  "remoteUser": "node",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    // Только состояние Claude Code (логин), отдельный том — не ~/.claude хоста.
+    "source=<prj>-claude-config,target=/home/node/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude"
+  },
+  "remoteEnv": {
+    // Узкий fine-grained токен ТОЛЬКО на этот репозиторий: contents rw, pull requests rw, issues rw.
+    // Срок — 7–30 дней. Не личный токен с полными правами, не SSH-ключ.
+    "GH_TOKEN": "${localEnv:<PRJ>_AGENT_GH_TOKEN}"
+  },
+  "postStartCommand": "sudo /usr/local/bin/init-firewall.sh /workspace/.devcontainer/allowlist.txt",
+  "waitFor": "postStartCommand"
+}
