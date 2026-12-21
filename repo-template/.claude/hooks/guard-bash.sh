@@ -15,15 +15,16 @@ rb="${RELEASE_BRANCH:-main}"
 tmp_prefix="/tmp/${PRJ:-prj}-"
 
 # --- git push ---
-re_push="git${S}+push"
+# «git … push» в одной части команды: ловит и git -C . push, git -c k=v push, /usr/bin/git push, bash -c '…'.
+re_push="(^|[^[:alnum:]_-])git([[:space:]][^;&|]*)?${S}push(${S}|$)"
 if [[ "$c" =~ $re_push ]]; then
-  re='(--force|--force-with-lease|'"$S"'-f'"$S"'|'"$S"'\+[^[:space:]])'
+  re='(--force|'"$S"'-[a-zA-Z]*f[a-zA-Z]*'"$S"'|'"$S"'\+[^[:space:]])'
   [[ "$c" =~ $re ]] && block "force push"
-  re='(--delete|'"$S"':[^[:space:]])'
+  re='(--delete|'"$S"'-d'"$S"'|'"$S"':[^[:space:]])'
   [[ "$c" =~ $re ]] && block "удаление ветки или метки на сервере"
   re='(--all|--mirror|--tags)'
   [[ "$c" =~ $re ]] && block "массовый push (--all/--mirror/--tags); push — по одной ветке или метке"
-  re="(${S}|:)${rb}(${S}|$)"
+  re="(${S}|:|refs/heads/)${rb}(${S}|[\"']|$)"
   [[ "$c" =~ $re ]] && block "push в релизную ветку $rb — только владелец"
   re="git${S}+push${S}*(${SEP}|$)"
   [[ "$c" =~ $re ]] && block "push без явной цели: пиши git push origin <ветка>"
@@ -48,13 +49,14 @@ re2='(core\.hooksPath|credential|insteadOf)'
 [[ "$c" =~ $re ]] && [[ "$c" =~ $re2 ]] && block "смена настроек git, влияющих на проверки или учётные данные"
 
 # --- удаление ---
-re="(${S}|${SEP})(rm|rmdir|unlink)${S}"
+re="(${S}|${SEP}|[\"'/])(rm|rmdir|unlink)${S}"
 if [[ "$c" =~ $re ]]; then
   re2='(\*|\?|~|\$|`|\.\.)'
   [[ "$c" =~ $re2 ]] && block "удаление с глобом, переменной, подстановкой, ~ или .. — только один явный путь"
   # Абсолютные пути — только своя временная папка.
   for w in $cmd; do
     case "$w" in
+      */rm|*/rmdir|*/unlink) ;;   # сам /bin/rm — не цель удаления
       /*) [[ "$w" == "$tmp_prefix"* ]] || block "удаление по абсолютному пути $w вне ${tmp_prefix}*" ;;
     esac
   done

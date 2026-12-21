@@ -14,12 +14,47 @@
 - Deletion — one explicit path inside the repository or in your own temp directory
   (`mktemp -d /tmp/<project>-XXXXXX`); no globs, variables, `$(…)`, `~`, `find -delete`, `xargs rm`. `/tmp` is shared
   between sessions in the cloud. A hook checks this.
-- Force push, push to the release branch, deleting tags and other people's branches — blocked by a hook.
+- Force push, push to the release branch, deleting tags and other people's branches — blocked by a hook, and on the
+  server by GitHub rulesets (`ops/apply-rulesets.ps1`) if your plan provides them.
 - `.github/` and CI are edited only by the task writer; CI without secrets and `pull_request_target`, actions by full
   SHA.
 - Cloud sessions — without unneeded connectors (denied in the project settings).
 - Requests to sites outside the cloud allowlist are not worked around — they go into the report.
 - Secrets do not get into the repository; user paths and personal data do not go into logs.
+
+## Layers of restriction: what holds physically and what does not
+
+A rule in `CLAUDE.md` is a request: the model may not follow it. The lower a layer is in the table, the less it
+depends on what the agent "decided". You need all of them: the upper ones catch a mistake early and cheaply, the lower
+ones catch it when the upper ones have been bypassed.
+
+| Layer | Where | What it gives | What it does not give |
+|---|---|---|---|
+| Instructions | `CLAUDE.md`, skills | Steer the work | Forbid nothing |
+| Permission rules | `permissions.deny` in `.claude/settings.json` | Enforced by Claude Code itself, not the model. `Read`/`Edit` by path is reliable for its tools; a `Read` deny also blocks `Edit`/`Write` on the same path | `Bash(...)` is matched against the command text: `git -C . push`, `/bin/rm`, `bash -c '…'` slip past. The documentation says plainly it is not a security boundary |
+| Hooks | `.claude/hooks/` | Your own logic over the full command text; they also catch the bypass forms above; the `tests/harness/` test | Still text parsing: they protect against mistakes, not malice |
+| Bash sandbox | `sandbox` in settings (macOS, Linux, WSL2) | OS-level limits on file writes and network for shell commands | Not a boundary: Read/Edit/Write and hooks run outside it, and the agent can ask to run outside the sandbox |
+| Environment isolation | A cloud session, `.devcontainer/` | The worst case is bounded by the container: no owner's PC, network by allowlist | Inside the container the agent can do whatever the token allows |
+| Server and token | GitHub rulesets (`ops/apply-rulesets.ps1`), a narrow token | GitHub itself rejects force push, deleting branches and `ok/*` tags, a release without a PR and green CI. Independent of the agent and the hooks | Rulesets: public repositories on Free, private ones on Pro/Team. Without them — the backup with a ref log remains |
+
+**`settings.json` levels** (from the Claude Code documentation): managed policies → `~/.claude/settings.json` (personal,
+all projects) → `.claude/settings.json` (project, in git) → `.claude/settings.local.json` (personal for the project, not
+in git). Rule lists **merge** rather than replace each other; the evaluation order is deny → ask → allow; **a deny at
+any level wins**, and an allow cannot carve an exception out of a deny. A hook returning "allow" does not cancel a deny
+either.
+
+What to set and where:
+- **Project** (`.claude/settings.json` in the template): deny reading project secrets and home-folder keys (`~/.ssh`,
+  `~/.aws`, `~/.config/gh`), deny `Edit` on the harness (a second layer next to `protect-paths.sh` that does not depend
+  on the script), the hooks.
+- **Personal on the owner's PC** (`~/.claude/settings.json`): `"permissions": {"disableBypassPermissionsMode":
+  "disable"}` — the "no questions" mode cannot be switched on by accident outside a container; there too — a `deny` only
+  for force push, not for all pushes (lesson 23). Turn the sandbox on here (`/sandbox`, on macOS or WSL2) with the
+  unsandboxed retry turned off — not in the project, so cloud sessions and Windows do not break.
+- **A machine for background runs:** `permissions.denyInsteadOfPrompting: true` (personal or managed settings only) — a
+  permission request does not hang the session; it is denied and the agent escalates.
+- **`.claude/settings.local.json`** accumulates "don't ask again" approvals. These are allow rules nobody reviewed: look
+  through them once a month and remove what is not needed.
 
 ## Isolation and secrets
 
@@ -111,6 +146,9 @@ only to `backup`, not `origin` (otherwise every local branch would go to GitHub)
 `docs/DEPLOY.md`); GitHub 2FA recovery codes and the cloud recovery key (keep them off the PC and not in that same
 cloud); files outside git. Two-way sync: deleting the folder in the cloud deletes it on the PC too — then GitHub and the
 working folders remain.
+
+**A drill once a quarter:** following `RESTORE.md`, restore a working folder from the backup into a temp directory and
+run `scripts/verify.sh quick`. A backup you have never restored from is a hope, not a backup.
 
 Next to the backup — `RESTORE.md` (`repo-template/ops/`): restore a working folder (`git clone …\<repo>.git`), roll
 back a force push (`reflog`), move to another host (`push --mirror`, reconfigure `pushurl`), restore the bus from JSON.

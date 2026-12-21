@@ -11,7 +11,7 @@
 | Стадия | Что заводим |
 |---|---|
 | **0. Выбор темы** | Только этот Проект claude.ai с инструкциями и знаниями. Репозитория ещё нет |
-| **1. Прототип / пет-проект** | Репозиторий; `CLAUDE.md` на 20–40 строк (стек, команды, «не трогать», как проверять); шаблон контракта; `scripts/verify.sh` + `verify.steps.sh` (сборка + тесты); `.claude/settings.json` с хуками `guard-bash` и `protect-paths`; бэкап |
+| **1. Прототип / пет-проект** | Репозиторий; `CLAUDE.md` на 20–40 строк (стек, команды, «не трогать», как проверять); шаблон контракта; `scripts/verify.sh` + `verify.steps.sh` (сборка + тесты); `.claude/settings.json` (deny + хуки `guard-bash` и `protect-paths`); rulesets GitHub, если тариф даёт (`ops/apply-rulesets.ps1`); бэкап |
 | **2. Серьёзный проект** | + ревьюер в отдельной сессии (spec-checker + code-reviewer); две сессии на задачу (скиллы `prj-task`/`prj-ship`); Stop-хук; карта функций; храповик; ADR; метрики (`scripts/metrics.sh`); если автономные сессии идут на своей машине, а не в облаке, — `.devcontainer/` |
 | **3. Стартап к запуску** | + bug-hunter и UI-критик; планка качества; CI на каждом PR (`.github/workflows/ci.yml`); шина между чатами (если чатов больше одного, `scripts/escalate.sh`); эвалы ревьюеров (`harness-evals/`, `scripts/run-evals.sh`); по нужде — параллельные задачи в worktree (только при упоре в скорость); разведка; утренний фоновый шаг; строгая сборка; аудит безопасности |
 
@@ -102,6 +102,7 @@
 | Эвалы | `harness-evals/`, `scripts/run-evals.sh` |
 | Изоляция | `.devcontainer/` (`08` «Изоляция и секреты») |
 | CI | `.github/workflows/ci.yml` |
+| Защита на сервере | `ops/rulesets/*.json` + `ops/apply-rulesets.ps1` (`08` «Слои ограничений») |
 | Другие агенты | `AGENTS.md` — как Codex/Cursor пользоваться тем же харнессом |
 
 Хуки и скрипты — bash: в облачных сессиях это Linux, на Windows Claude Code и так работает через Git Bash. Нужны

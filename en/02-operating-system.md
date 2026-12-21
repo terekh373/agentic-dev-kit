@@ -11,7 +11,7 @@ have. Start with the core and grow by the principle "failure → rule or check".
 | Stage | What to set up |
 |---|---|
 | **0. Choosing the idea** | Only this claude.ai Project with its instructions and knowledge. No repository yet |
-| **1. Prototype / pet project** | Repository; a 20–40 line `CLAUDE.md` (stack, commands, "do not touch", how to verify); contract template; `scripts/verify.sh` + `verify.steps.sh` (build + tests); `.claude/settings.json` with the `guard-bash` and `protect-paths` hooks; backup |
+| **1. Prototype / pet project** | Repository; a 20–40 line `CLAUDE.md` (stack, commands, "do not touch", how to verify); contract template; `scripts/verify.sh` + `verify.steps.sh` (build + tests); `.claude/settings.json` (deny rules + the `guard-bash` and `protect-paths` hooks); GitHub rulesets if your plan provides them (`ops/apply-rulesets.ps1`); backup |
 | **2. Serious project** | + a reviewer in a separate session (spec-checker + code-reviewer); two sessions per task (`prj-task`/`prj-ship` skills); Stop hook; feature map; ratchet; ADRs; metrics (`scripts/metrics.sh`); if unattended sessions run on your own machine rather than in the cloud — `.devcontainer/` |
 | **3. Startup heading to launch** | + bug-hunter and UI critic; quality bar; CI on every PR (`.github/workflows/ci.yml`); a bus between chats (if there is more than one chat, `scripts/escalate.sh`); reviewer evals (`harness-evals/`, `scripts/run-evals.sh`); when needed — parallel tasks in worktrees (only when speed is the bottleneck); scouting; a morning background step; strict build; security audit |
 
@@ -105,6 +105,7 @@ script checks the hashes, runs the checks and commits; the owner pushes with a s
 | Evals | `harness-evals/`, `scripts/run-evals.sh` |
 | Isolation | `.devcontainer/` (`08` "Isolation and secrets") |
 | CI | `.github/workflows/ci.yml` |
+| Server-side protection | `ops/rulesets/*.json` + `ops/apply-rulesets.ps1` (`08` "Layers of restriction") |
 | Other agents | `AGENTS.md` — how Codex/Cursor use the same harness |
 
 Hooks and scripts are bash: cloud sessions run Linux, and on Windows Claude Code already works through Git Bash. They

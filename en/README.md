@@ -46,14 +46,16 @@ English headings (`Status:`, `## ESCALATION`).
    you grow.
 4. Fill in `.claude/harness/config.sh` (project name, branches, bus), rename `.claude/skills/prj-*` to
    `<project>-*`, put your build and test steps into `scripts/verify.steps.sh`.
-5. Set up the backup: `ops/backup-github.ps1` and `ops/RESTORE.md` go into a folder that cloud storage syncs; fill in
+5. Server-side protection: `pwsh ops/apply-rulesets.ps1 -Repo <owner>/<repo>` (GitHub rulesets; a private repository
+   needs Pro). In `~/.claude/settings.json` on your PC — `disableBypassPermissionsMode` (`08` "Layers of restriction").
+6. Set up the backup: `ops/backup-github.ps1` and `ops/RESTORE.md` go into a folder that cloud storage syncs; fill in
    `$Owner`, `$Repos`, `$TaskName`; the push-time backup — with the commands from `08-ops-security-backup.md`; register
    it with `-Register`. Keep the GitHub 2FA codes and the cloud recovery key off the PC.
-6. Design: fill in `DESIGN.md` (the style brief) and references **before the first line of UI**; copy the bar from `05`
+7. Design: fill in `DESIGN.md` (the style brief) and references **before the first line of UI**; copy the bar from `05`
    into `docs/quality/` and adapt it.
-7. Design skills (`hallmark`, `impeccable`, Emil Kowalski's motion skills) are installed into the repository anew, with
+8. Design skills (`hallmark`, `impeccable`, Emil Kowalski's motion skills) are installed into the repository anew, with
    their license and the source pinned by SHA.
-8. Scheduled tasks (scouting, the morning step) are created anew for the new project — their texts are described in
+9. Scheduled tasks (scouting, the morning step) are created anew for the new project — their texts are described in
    `02`.
 
 ## What does not carry over
