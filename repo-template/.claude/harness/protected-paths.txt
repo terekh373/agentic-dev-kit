@@ -9,5 +9,6 @@ AGENTS.md
 scripts/verify.sh
 scripts/apply-harness-patch.sh
 harness-evals/cases/*
+tests/harness/*
 # Защищённая зона продукта (заполнить):
 # src/<зона>/*

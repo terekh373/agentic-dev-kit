@@ -3,12 +3,12 @@
 # Новая проверка сначала должна упасть на старом коде (см. 04 «Правила проверок»).
 
 QUICK_STEPS=(protected build unit)
-FULL_STEPS=(features tests)
+FULL_STEPS=(harness features tests)
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "нет инструмента: $1"; return 2; }; }
 
-# Защищённая зона: отпечаток не изменился. Отпечаток обновляет только владелец:
-#   scripts/verify.sh fingerprint-update (не реализовано нарочно — делать патчем harness-patches/)
+# Защищённая зона: отпечаток не изменился. Создаёт и обновляет только владелец (файл защищён хуком):
+#   git ls-files -z 'src/<зона>/' | xargs -0 sha256sum > .claude/harness/protected.sha256
 step_protected() {
   local fp=".claude/harness/protected.sha256"
   [ -f "$fp" ] || { echo "нет $fp — защищённая зона не задана"; return 0; }
@@ -36,6 +36,12 @@ step_features() {
     done < <(grep -oE '`(src|app|web|lib|tests?)/[^`]+`' "$f" | tr -d '`')
   done
   return $bad
+}
+
+# Регрессия хуков харнесса (tests/harness/test-hooks.sh).
+step_harness() {
+  need python3 || return 2
+  bash tests/harness/test-hooks.sh
 }
 
 step_tests() {

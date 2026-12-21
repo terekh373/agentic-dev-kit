@@ -44,12 +44,11 @@ if [ "$MODE" = full ]; then
 fi
 
 status=PASS; [ $overall -ne 0 ] && status=FAIL
-[ $overall -eq 0 ] && [ $any_env -eq 1 ] && status=PASS_WITH_ENV
-json=$(printf '{"ts":"%s","mode":"%s","branch":"%s","commit":"%s","status":"%s","sec":%s,"steps":[%s],"tools":{%s}}' \
+json=$(printf '{"ts":"%s","mode":"%s","branch":"%s","commit":"%s","status":"%s","env_steps":%s,"sec":%s,"steps":[%s],"tools":{%s}}' \
   "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$MODE" "$(git rev-parse --abbrev-ref HEAD)" "$(git rev-parse --short HEAD)" \
-  "$status" "$(( $(date +%s) - started ))" "${results%,}" "$(tool_versions 2>/dev/null)")
+  "$status" "$any_env" "$(( $(date +%s) - started ))" "${results%,}" "$(tool_versions 2>/dev/null)")
 printf '%s\n' "$json" > .verify/last.json
 printf '%s\n' "$json" >> .verify/history.jsonl
-echo "verify $MODE: $status"
+echo "verify $MODE: $status$([ $any_env -eq 1 ] && echo " (есть ENV-шаги — см. выше)")"
 [ $overall -ne 0 ] && exit 1
 exit 0

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Stop: на ветке задачи с незакоммиченными или новыми изменениями — быстрая проверка.
-# Красная — агенту нельзя закончить ход (exit 2), он видит хвост вывода. Один повтор, без петли.
+# Stop: на ветке задачи с изменениями — быстрая проверка. Красная — агенту нельзя закончить ход (exit 2).
+# Не мешает: повторной остановке (без петли), эскалации (красное там законно) и неизменённому дереву —
+# проверка уже была зелёной на этом же состоянии файлов (07: Stop-хук на каждой остановке съедал минуты).
 set -u
 HOOK_INPUT="$(cat)"; export HOOK_INPUT
 # shellcheck source=_lib.sh
@@ -18,8 +19,16 @@ if [ -z "$(git status --porcelain)" ] && [ -z "$(git log --oneline "$base"..HEAD
 fi
 [ -x scripts/verify.sh ] || exit 0
 
+# Эскалация оформлена — конец хода с красной проверкой законен.
+id="${branch#agent/}"; id="${id%%-*}"
+grep -Eqs '^(Статус|Status): *ESCALATION' tasks/"$id"-*.md && exit 0
+
+# Отпечаток состояния файлов: HEAD + незакоммиченные изменения + новые файлы.
+state="$( { git rev-parse HEAD; git diff HEAD; git ls-files --others --exclude-standard; } | git hash-object --stdin)"
+if [ -f .verify/stop-state ] && [ "$(cat .verify/stop-state)" = "$state" ]; then exit 0; fi
+
 out="$(scripts/verify.sh quick 2>&1)"; code=$?
-[ $code -eq 0 ] && exit 0
+[ $code -eq 0 ] && { mkdir -p .verify; printf '%s' "$state" > .verify/stop-state; exit 0; }
 [ $code -eq 3 ] && exit 0   # проверка уже идёт в этой копии (замок) — не мешаем
 {
   echo "Быстрая проверка красная — ход не закончен. Хвост вывода:"

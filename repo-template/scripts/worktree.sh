@@ -27,7 +27,7 @@ case "${1:-}" in
     for d in "$WT_BASE"/*/; do
       [ -d "$d" ] || continue
       id="$(basename "$d")"
-      st="$(grep -m1 '^Статус:' "$d"tasks/"$id"-*.md 2>/dev/null | cut -d' ' -f2)"
+      st="$(grep -Em1 '^(Статус|Status):' "$d"tasks/"$id"-*.md 2>/dev/null | awk '{print $2}')"
       echo "  $id: ${st:-нет контракта}"
     done
     ;;

@@ -9,14 +9,13 @@ ROOT="$(git rev-parse --show-toplevel)"
 id="${1:?ID}"; ask="${2:?что нужно от владельца}"
 contract="$(ls "$ROOT"/tasks/"$id"-*.md 2>/dev/null | head -1)"
 [ -n "$contract" ] || { echo "нет контракта tasks/$id-*.md" >&2; exit 1; }
-grep -q '^## ЭСКАЛАЦИЯ' "$contract" || { echo "в контракте нет блока ## ЭСКАЛАЦИЯ — сначала он" >&2; exit 1; }
+grep -Eq '^## (ЭСКАЛАЦИЯ|ESCALATION)' "$contract" || { echo "в контракте нет блока ## ЭСКАЛАЦИЯ — сначала он" >&2; exit 1; }
 branch="$(git rev-parse --abbrev-ref HEAD)"
 rel="${contract#"$ROOT"/}"
-"$ROOT/scripts/metrics.sh" event "$id" escalation 2>/dev/null || true
 
 body="Задача: $id
 Ветка: \`$branch\` (коммит $(git rev-parse --short HEAD))
-Контракт: https://github.com/$BUS_REPO/blob/$branch/$rel#эскалация
+Контракт: https://github.com/$BUS_REPO/blob/$branch/$rel
 
 Нужно от владельца: $ask
 

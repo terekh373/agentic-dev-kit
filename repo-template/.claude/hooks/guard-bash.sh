@@ -75,12 +75,20 @@ re="(curl|wget)${S}[^|]*\|${S}*(sudo${S}+)?(ba|z|da)?sh"
 [[ "$c" =~ $re ]] && block "выполнение скрипта из сети (curl | sh)"
 
 # --- харнесс в обход Edit/Write ---
+# Каждую часть команды (между ; && || |) проверяем отдельно. Запись разрешена, если её место назначения —
+# своя временная папка или harness-patches/ (подготовка патча); чтение харнесса как источника — можно.
 re_w="(>|tee${S}|sed${S}+-i|perl${S}+-[a-z]*i|mv${S}|cp${S}|chmod${S}|truncate${S}|ln${S})"
-re_h='(\.claude/|CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.github/|\.devcontainer/|scripts/verify\.sh|scripts/apply-harness-patch\.sh|harness-evals/cases/)'
-if [[ "$c" =~ $re_w ]] && [[ "$c" =~ $re_h ]]; then
-  # Чтение харнесса с перенаправлением в свою временную папку — можно.
-  re_tmp=">${S}*${tmp_prefix}"
-  [[ "$c" =~ $re_tmp ]] || block "правка харнесса командой shell — только патчем harness-patches/<ID>/"
-fi
+re_h='(\.claude/|CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.github/|\.devcontainer/|scripts/verify\.sh|scripts/apply-harness-patch\.sh|harness-evals/cases/|tests/harness/)'
+re_redir=">>?${S}*([^[:space:]]+)"
+while IFS= read -r seg; do
+  [[ "$seg" =~ $re_w ]] && [[ "$seg" =~ $re_h ]] || continue
+  if [[ "$seg" =~ $re_redir ]]; then
+    dest="${BASH_REMATCH[1]}"
+  else
+    dest="$(printf '%s' "$seg" | awk '{print $NF}')"
+  fi
+  [[ "$dest" == harness-patches/* || "$dest" == ./harness-patches/* || "$dest" == "$tmp_prefix"* || "$dest" == /dev/null || "$dest" == \&* ]] && continue
+  block "правка харнесса командой shell — только патчем harness-patches/<ID>/"
+done < <(printf '%s\n' "$c" | sed -E 's/(&&|\|\||;|\|)/\n/g')
 
 exit 0

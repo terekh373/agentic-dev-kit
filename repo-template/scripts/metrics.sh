@@ -4,14 +4,16 @@
 #     события: impl_start | review | gate_round | gate_pass | escalation | done
 #     ключи:   round=2 finding=code-reviewer:BLOCKER:threading tokens=123000 cost_usd=1.8 model=sonnet
 #   scripts/metrics.sh report [N]   — сводка по последним N задачам (по умолчанию 10)
-# Файл docs/metrics/tasks.jsonl коммитится вместе с задачей: переживает сессии и worktree.
+# Файл на задачу — docs/metrics/<ID>.jsonl: коммитится с задачей, параллельные ветки не конфликтуют.
 set -u
-ROOT="$(git rev-parse --show-toplevel)"; F="$ROOT/docs/metrics/tasks.jsonl"
-mkdir -p "$(dirname "$F")"
+ROOT="$(git rev-parse --show-toplevel)"; D="$ROOT/docs/metrics"
+mkdir -p "$D"
 
 case "${1:-}" in
   event)
     id="${2:?ID}"; ev="${3:?событие}"; shift 3
+    [[ "$id" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "плохой ID: $id" >&2; exit 64; }
+    F="$D/$id.jsonl"
     extra=""
     for kv in "$@"; do
       k="${kv%%=*}"; v="${kv#*=}"
@@ -24,11 +26,12 @@ case "${1:-}" in
     ;;
   report)
     command -v python3 >/dev/null || { echo "report требует python3" >&2; exit 2; }
-    python3 - "$F" "${2:-10}" <<'PY'
-import json, sys, collections, datetime as dt
-path, n = sys.argv[1], int(sys.argv[2])
-try: rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
-except FileNotFoundError: print("метрик пока нет"); sys.exit(0)
+    python3 - "$D" "${2:-10}" <<'PY'
+import json, sys, collections, glob, os, datetime as dt
+d, n = sys.argv[1], int(sys.argv[2])
+rows = [json.loads(l) for f in glob.glob(os.path.join(d, "*.jsonl")) for l in open(f, encoding="utf-8") if l.strip()]
+if not rows: print("метрик пока нет"); sys.exit(0)
+rows.sort(key=lambda r: r["ts"])
 by = collections.OrderedDict()
 for r in rows: by.setdefault(r["id"], []).append(r)
 ids = [i for i, ev in by.items() if any(e["event"] in ("done", "escalation") for e in ev)][-n:]
