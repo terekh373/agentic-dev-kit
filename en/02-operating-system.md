@@ -66,6 +66,29 @@ cost, one concrete decision or action needed from the owner), `Status: ESCALATIO
 notification to the bus via script (the issue is only a notification; the contract is the source of truth). The last
 message starts with the word "ESCALATION".
 
+## How the system learns
+
+The model remembers nothing between sessions. What learns is the files: checks, rules, evals, the quality bar. A new
+rule takes effect only through the owner: the agent prepares a harness patch but does not change its own rules (`01`
+lesson 18).
+
+| When | What to do |
+|---|---|
+| **A reviewer found an error at the gate** | Fix it in the same task and record it as a `finding` event. If it repeats — close it by the ratchet at the retro |
+| **An error was found after DONE** | The three actions below, right away, without waiting for the retro |
+| **Every 5 tasks** | A retro: `scripts/metrics.sh report` → topics seen twice → the ratchet (`04`) |
+
+**An error after DONE — the gate missed it:**
+1. **A fix task** with the "Fixes: <ID>" field and the "What we learn" section filled in.
+2. **A finding recorded** on the original task: `scripts/metrics.sh event <original ID> finding
+   finding=escaped:<level>:<topic>` — the retro will see it.
+3. **A ratchet decision:** a check that fails on the old code; if a machine cannot check it — a rule loaded on demand.
+   If a reviewer could have seen the error — also a case in `harness-evals/cases/` (a protected path: via a harness
+   patch).
+
+"We change nothing" is a valid decision for a one-off, but with a one-line reason. The gate does not pass a fix task
+with an empty "What we learn" section.
+
 ## The harness — what it consists of
 
 | Part | Purpose |

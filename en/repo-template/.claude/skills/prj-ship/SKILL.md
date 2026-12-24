@@ -18,6 +18,7 @@ You did not write this code and do not defend it. All knowledge comes from the c
    `scripts/metrics.sh event <ID> finding finding=<reviewer>:<level>:<topic>`. The topic is one word
    (threading, leak, l10n, spec-gap …): the retro uses it to find repeats for the ratchet.
 6. More rounds than `MAX_GATE_ROUNDS` (`.claude/harness/config.sh`) — ESCALATION.
+   A task with a "Fixes: <ID>" field and an empty "What we learn" section does not pass the gate.
 7. All green: `git switch <integration branch>`, `git merge --no-ff agent/<ID>-<slug>`, `scripts/verify.sh quick`,
    tag `ok/<ID>`, status `DONE`, `scripts/metrics.sh event <ID> gate_pass` and `... done`, commit.
    Push in separate calls: the branch, then the tag.

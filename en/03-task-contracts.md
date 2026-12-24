@@ -44,6 +44,7 @@ Train: R0 | R1 | R2 | H
 Branch: agent/<ID>-<slug>
 Size: S | M | L
 Depends on: <ID that must be DONE> | —
+Fixes: <ID of the task where the gate missed the error> | —
 Budget: ≤ <N> gate rounds, ≤ <M> h of implementation | default from .claude/harness/config.sh
 Overlaps by files with: <IDs of tasks in progress> | — (for parallel worktrees)
 
@@ -89,6 +90,11 @@ plan, no code). A remark can be rejected with a line "rejected: <why>".)
 ## Log
 - Restatement: <goal, criteria and what not to do — in your own words> (first step)
 - <date> <commit> — what was done (one line; evidence as a link, not pasted output)
+
+## What we learn
+(fix tasks only; the procedure — `02` "How the system learns")
+Why the gate missed it: <no check | the reviewer did not notice | there was no criterion>
+What will catch it next time: <test/hook/rule/eval case> | we change nothing: <reason>
 
 ## Handover to the gate
 What was done, what was checked (which tests), what is left, the last commit. Feature map: updated / not needed.

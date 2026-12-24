@@ -18,6 +18,7 @@ description: Ворота задачи в свежей сессии — полн
    `scripts/metrics.sh event <ID> finding finding=<ревьюер>:<уровень>:<тема>`. Тема — одно слово
    (threading, leak, l10n, spec-gap …): по ней ретро находит повторы для храповика.
 6. Кругов больше `MAX_GATE_ROUNDS` (`.claude/harness/config.sh`) — ЭСКАЛАЦИЯ.
+   Задача с полем «Исправляет: <ID>» и пустым разделом «Чему учимся» ворота не проходит.
 7. Всё зелёное: `git switch <интеграционная>`, `git merge --no-ff agent/<ID>-<slug>`, `scripts/verify.sh quick`,
    метка `ok/<ID>`, статус `DONE`, `scripts/metrics.sh event <ID> gate_pass` и `... done`, коммит.
    Push отдельными вызовами: ветка, затем метка.
