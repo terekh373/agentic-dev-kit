@@ -22,6 +22,8 @@ by hand — an error is closed with a check or a rule.
 ## Commands
 - Verify: `scripts/verify.sh quick|full` (result in `.verify/last.json`; the Stop hook runs quick by itself).
 - Metrics: `scripts/metrics.sh event <ID> <event>` — in the skills at every stage; summary — `scripts/metrics.sh report`.
+- Do not ask the owner for what you can do yourself or hand to an agent via `scripts/bus.sh`; merging PRs and releases are
+  theirs.
 - Escalation to the bus: `scripts/escalate.sh <ID> "<what is needed>"`.
 - Tests: `<command>`; locally — affected tests, the full suite — CI.
 - <other: linter, screenshots, release build>

@@ -18,6 +18,7 @@
       "Edit(./.github/**)",
       "Edit(./.devcontainer/**)",
       "Edit(./scripts/verify.sh)",
+      "Edit(./scripts/bus.sh)",
       "Edit(./scripts/apply-harness-patch.sh)",
       "Edit(./tests/harness/**)",
       "Bash(git push --force *)",

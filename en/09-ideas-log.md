@@ -28,6 +28,7 @@ link without a caption is useless: out of about thirty such links almost nothing
 | "Let AI prove, not write code" (model checking) | The kernel: model-based tests for stateful components (`04`). TLA+ and formal proofs — no |
 | Competitors' interface references | Collect references before the first line of UI, not after |
 | A morning background task run | One phase a day for a secondary part + shifting the limit window |
+| An autopilot (dispatcher, scheduler, escalation handler) | A reduced form — the duty agent (`02`): the owner no longer carries messages or starts sessions. A daily limit, one task per part, a stop when items for the owner pile up; releases and harness patches stay with the owner |
 | GitHub backup | Three copies, a mirror, exporting the bus, protection from force push (`08`) |
 | Disabling unneeded connectors in agent sessions | `disableClaudeAiConnectors` + denying connector tools |
 | Islo (islo.dev) — a "Software Factories" platform: isolated microVMs, a secrets gateway, deterministic step chains, audit, spend limits | Not the platform itself (enterprise, overkill for a single owner), but the ideas: a devcontainer with a closed network, narrow tokens and a deny on reading secrets (`08` "Isolation and secrets"), a task budget and metrics (`04` "Metrics"), parallel tasks in worktrees (`02`). Revisit the platform if a team appears or a client needs an audit trail |
@@ -42,7 +43,6 @@ link without a caption is useless: out of about thirty such links almost nothing
 
 | Idea | When to revisit |
 |---|---|
-| A full autopilot (dispatcher, scheduler, escalation handler) | If the limit stops being the brake or the queue gets long |
 | Hard structural review (the Thermos skill, "thermo-nuclear-code-quality-review") | When a "God object" needs taking apart: once, as a structural audit → a plan of steps; permanently in the gate — only after evals |
 | An agent council (the `llm-council` skill) | For large irreversible decisions (core architecture, pricing), not small ones |
 | A theme or settings tied to the account | Together with accounts (R1) |

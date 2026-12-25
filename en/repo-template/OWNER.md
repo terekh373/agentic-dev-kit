@@ -10,23 +10,19 @@
 | <Website> | <link> | <cloud or path> | <Project → chat> |
 
 ## What to write
-| I want | Where | What |
-|---|---|---|
-| The next task | <operations chat> | "let's work" → I get a `/goal` line |
-| To run it | <Claude Code: tab, folder, mode> | paste the line; `/clear` between implementation and the gate |
-| A decision, strategy, a new idea | <main chat> | in my own words |
-| To handle an ESCALATION | <operations chat> | "let's work": it finds the escalation itself |
+| I want | What |
+|---|---|
+| Work to move | "let's work" in the main chat, once |
+| To know what is waiting for me | "what do you need from me?" there |
+| A decision, strategy, a new idea | in my own words, in any chat: it passes it on |
+| To stop everything | "stop": the chat puts `STOP` on the first line of `docs/queue.md`; if the chat does not answer — turn off the duty task at claude.ai/code/routines |
 
 ## Once a week
-- [ ] Merge finished PRs or send them back with a reason
-- [ ] Manual checks from the "For the owner, by hand" sections
-- [ ] Backup: a fresh date in `LAST_OK.txt` (`ops/RESTORE.md`)
-- [ ] The week's limit usage
+Ask the main chat "what do you need from me?" and clear the list: a release, manual checks, harness patches. The chat
+checks the backup, limit usage, stuck tasks and token expiry itself and writes only when something is wrong.
 
 ## After a long break
-1. Main chat: "What is in progress, what is waiting for me, what is out of date?"
-2. Check the backup, update the tools, see whether any tokens have expired.
-3. Merge or close the hanging PRs before starting new tasks.
+The main chat: "What changed, what is waiting for me, what is out of date?" It checks the rest against the repository.
 
 ## Access (only the names of password manager entries)
 - <GitHub, 2FA codes> → "<entry name>"

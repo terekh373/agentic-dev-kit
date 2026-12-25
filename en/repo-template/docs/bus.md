@@ -6,16 +6,16 @@ So that the owner is not a courier. GitHub Issues in this repository.
 |---|---|
 | `to:architect` | The main chat (architect) |
 | `to:<part>` | The operations chat of a product part |
-| `owner-action` | The owner: an exact physical action (where, what, with which command) |
+| `owner-action` | The owner — through the main chat, as one list (where, what, with which command, why not an agent) |
 
 ## Rules
-1. **At the start of every reply** a chat checks the open issues with its label:
-   `gh api "repos/<owner>/<repo>/issues?labels=to:<me>&state=open" --jq '.[] | "#\(.number) \(.title)"'`.
-   REST only: creating — `gh api repos/<owner>/<repo>/issues -f title=… -F body=@file -f "labels[]=to:<recipient>"`.
+1. **One issue is one message,** and it starts the duty agent (the `<prj>-duty` skill). Commands — `scripts/bus.sh`:
+   `send`, `inbox`, `take`, `done`, `handoff`. An open chat checks the `inbox` of its label at the start of a reply. A chat
+   without a shell does the same through the GitHub connector with the same labels.
 2. **An issue carries the full context:** the decision, the reasons, whole files, where it came from.
 3. **The recipient sees it through** and closes it with a comment "done: <path/commit/contract>". If it disagrees — a
    comment + the sender's label, without the owner.
-4. **Response time — 3 days.** If you can't now — a partial answer "when and why" the same day.
+4. **The repository is private,** and only messages by authors in `BUS_AUTHORS` are acted on. **Response time — 3 days.** If you can't now — a partial answer "when and why" the same day.
 5. **Architectural decisions** — `to:architect`.
 6. **A process improvement** goes out to all repositories, adapted to how each is set up.
 7. **Agent escalations** arrive by themselves; the source of truth is the ESCALATION block in the contract.

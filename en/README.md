@@ -56,8 +56,12 @@ English headings (`Status:`, `## ESCALATION`).
    into `docs/quality/` and adapt it.
 8. Design skills (`hallmark`, `impeccable`, Emil Kowalski's motion skills) are installed into the repository anew, with
    their license and the source pinned by SHA.
-9. Scheduled tasks (scouting, the morning step) are created anew for the new project — their texts are described in
-   `02`.
+9. Put documents `01`–`10` into the repository (`docs/process/`): from then on chats and agents read them there.
+10. Scheduled tasks (scouting, the duty agent) are created anew for the new project — `02` "Automation". For the duty agent
+    fill in `BUS_AUTHORS` in `config.sh`; the bus lives in a private repository.
+
+An agent does steps 3–10: ask Claude Code to go through them. Yours are accounts, tokens, installing the GitHub app and
+answering questions about the product and the style.
 
 ## What does not carry over
 

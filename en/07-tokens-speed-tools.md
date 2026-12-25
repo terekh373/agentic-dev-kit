@@ -41,7 +41,7 @@
 | A custom harness (pi.dev, Aider) instead of Claude Code | Rewriting everything that works |
 | Multi-provider "dispatchers" (a cheap model managing several subscriptions) | Different models behave differently, evals and the harness would have to be duplicated; first price out a higher plan |
 | A swarm of parallel agents when you are hitting the limit | Parallelism does not save tokens, it only spends them faster |
-| A full autopilot (dispatcher, scheduler, escalation handler) | Does not speed up the week when you hit the limit; distances the owner |
+| A full autopilot without safeguards | Does not speed up the week when you hit the limit; distances the owner. The duty agent (`02`) has a daily limit and stops when items wait for the owner |
 | "Magic words" in prompts (swarm, orchestrator, RSI, self-healing …) | These are names of techniques, not spells; for us they are rules and checks |
 
 ## Speed (session time)

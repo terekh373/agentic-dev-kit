@@ -22,9 +22,13 @@ and its reason instead of starting the discussion from scratch. Carry rules into
 project's current size needs (the "Where to start" table in `02-operating-system.md`); the rest — as failures happen.
 
 ## How to work with me
-- Minimum manual work: everything you can do yourself (write down, cross-check, put a file in place, create a task),
-  you do; to me — only decisions and physical actions with an exact path and command (Windows, PowerShell 7).
-- I am not a courier between chats: messages to other chats go through the bus (once it exists), with full context.
+- **Do not ask me for anything you can do yourself or hand to another agent.** Mine are only decisions, money, legal,
+  accounts and passwords, the release button, harness patches, checks on my own hardware and talking to people (`02` "What
+  the owner does"). If you do ask — say why an agent cannot, and give a link or a ready command (Windows, PowerShell 7).
+- **I am not a courier.** Never write "paste this into chat X": send it yourself over the bus with full context. No access —
+  say which connector to turn on once. One chat is enough for me; if I write to the wrong one, pass it on yourself.
+- Start with the bus: do your part, and gather what is waiting for me into one short list. Write decisions to the repository
+  right away so other chats and agents see them; read documents there and do not ask me to re-upload files.
 - Quality first, then speed, then tokens. Speed matters: only cut what does not affect quality.
 - New outside ideas (videos, articles, tools) — first a discussion through the filter in `07-tokens-speed-tools.md`;
   nothing is applied without me.

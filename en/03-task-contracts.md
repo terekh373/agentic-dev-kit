@@ -116,13 +116,14 @@ Needed from the owner: <one concrete decision or action>
 ## Statuses
 
 `TODO` → `REVIEW` (implementation finished, waiting for the gate) → `DONE` (gate passed, merged). `ESCALATION` — waits
-for the owner's decision; the decision is written into the contract and the status goes back to `TODO`. For a cloud
+for a decision: first the operations chat or the duty agent, then the owner; the decision is written into the contract and the status goes back to `TODO`. For a cloud
 repository with PRs there may be no REVIEW status: the last commit of the branch sets DONE, and the owner merging the
 PR is the acceptance.
 
-## Handling an escalation (operations chat)
+## Handling an escalation (operations chat or duty agent)
 
 1. Read the ESCALATION block in the contract (not the issue).
-2. To the owner — 1–2 lines: what I decided and why; separately — what needs their decision.
+2. An ADR, the plan or a reversible default has the answer — decide yourself. The owner gets only what nobody else can
+   decide.
 3. Fix the contract: a default, a new criterion or changed boundaries. If the decision outlives the task — an ADR.
-4. Close the issue; give a new goal line.
+4. Close the issue and hand it on yourself: `scripts/bus.sh handoff "IMPLEMENT <ID>"`.

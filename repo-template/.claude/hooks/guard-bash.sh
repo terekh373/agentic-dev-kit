@@ -32,6 +32,10 @@ if [[ "$c" =~ $re_push ]]; then
   [[ "$c" =~ $re ]] && block "push без явной ветки: пиши git push origin <ветка>"
 fi
 
+# --- влитие PR — решение владельца ---
+re="gh${S}+(pr${S}+merge|api${S}[^;&|]*pulls/[0-9]+/merge)"
+[[ "$c" =~ $re ]] && block "влитие PR — только владелец"
+
 # --- прочий git ---
 re="${S}--no-verify"
 [[ "$c" =~ $re ]] && block "--no-verify (обход проверок git)"
@@ -80,7 +84,7 @@ re="(curl|wget)${S}[^|]*\|${S}*(sudo${S}+)?(ba|z|da)?sh"
 # Каждую часть команды (между ; && || |) проверяем отдельно. Запись разрешена, если её место назначения —
 # своя временная папка или harness-patches/ (подготовка патча); чтение харнесса как источника — можно.
 re_w="(>|tee${S}|sed${S}+-i|perl${S}+-[a-z]*i|mv${S}|cp${S}|chmod${S}|truncate${S}|ln${S})"
-re_h='(\.claude/|CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.github/|\.devcontainer/|scripts/verify\.sh|scripts/apply-harness-patch\.sh|harness-evals/cases/|tests/harness/)'
+re_h='(\.claude/|CLAUDE\.md|AGENTS\.md|\.mcp\.json|\.github/|\.devcontainer/|scripts/verify\.sh|scripts/bus\.sh|scripts/apply-harness-patch\.sh|harness-evals/cases/|tests/harness/)'
 re_redir=">>?${S}*([^[:space:]]+)"
 while IFS= read -r seg; do
   [[ "$seg" =~ $re_w ]] && [[ "$seg" =~ $re_h ]] || continue

@@ -13,7 +13,8 @@
     "source=<prj>-claude-config,target=/home/node/.claude,type=volume"
   ],
   "containerEnv": {
-    "CLAUDE_CONFIG_DIR": "/home/node/.claude"
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "AGENT_ISOLATED": "1"
   },
   "remoteEnv": {
     // Узкий fine-grained токен ТОЛЬКО на этот репозиторий: contents rw, pull requests rw, issues rw.
