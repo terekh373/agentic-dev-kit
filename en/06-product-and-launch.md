@@ -11,6 +11,20 @@
 | Where is the **interface** the trump card, and which UI technology gives the needed quality ceiling? | Users only see the interface |
 | Who pays, how much, and how do you accept payment in this category? | Check payment providers before R1, not after |
 | How will users learn about the product and why will they trust it (trust in a downloadable file, a hash, disclaimers)? | The website as a storefront and a support desk |
+| How do people solve this **today**, and why would they switch to you? | A spreadsheet and the habit of doing nothing are competitors too. No one-sentence answer means nothing to write on the home page |
+| Whom can you **personally show** a prototype to this week? Name 10 people | If there is no one, you do not know whether the problem exists or where to find the first users (`10`) |
+
+## A one-page business plan
+
+Fill it in before the first line of code and revisit it at every release train. If you do not know something, write
+that: it becomes the list of things to check.
+1. Who it is for and what the problem is, in those people's own words.
+2. What they use today and why it is not enough.
+3. Why us: what we can do or know that others do not.
+4. What is in R0 and what main action the user takes.
+5. Who pays, how much and when; what stays free forever.
+6. Monthly costs: hosting, AI, fees, a lawyer. How many paying users cover them.
+7. What has to happen for the project to be closed or the idea changed, and by what date.
 
 ## Release trains
 
@@ -27,8 +41,27 @@ extensions, favorites and sorting, ecosystem, forum. Each R0 item comes with a r
 **The fork "free beta or keys from day one"** is a business decision before R0. A free beta: faster to people, more
 feedback; softened by an honest frame "the beta is free, pricing after release".
 
+**The beta date is set together with the R0 scope.** Running late means cutting scope, not moving the date: a working
+beta with one feature gives more than a perfect one nobody has seen. Only four reasons move the date: the main feature
+does not work, data can be lost, there is a security hole, or the law is broken.
+
 **Kill switches from the first release:** a version manifest with a minimum allowed version (blocks a broken build),
 and remote config for things that break from external updates.
+
+## The app's foundation — before the first feature
+
+It is cheapest at the start: later it means edits in every screen. The check in one sentence: **kill the process in the
+task manager — the next launch comes up and the settings are still there.**
+
+| What | How |
+|---|---|
+| Settings | One owner; atomic writes (a temporary file, then a replace); a schema number; a corrupted file is kept next to it and the app starts with defaults |
+| Errors | A global handler → a log entry → a clear screen with a report code and a "Send" button; the screen draws even if the main interface is broken |
+| Logs | From day one: levels, rotation by size, no personal data or secrets |
+| Closing | First save data and stop background work, then exit; with a time limit on waiting |
+| Links between parts | Events instead of references to screens; colors and strings only through the theme and localization |
+| Paid features — from R1, not in R0 | One decision point (`FeatureGate`) instead of checks across the screens; the server verifies the rights |
+| Empty, loading, error | Every screen with a list or network access has all three |
 
 ## Selecting work before launch
 
@@ -54,7 +87,7 @@ noticeably raise quality or UX) — now; minor ones — the backlog. Every decis
 2. **The owner checks by hand** what the agent cannot: the real environment on their own machine and 1–2 others.
 3. **A quiet open launch:** the site and the beta are available to everyone, 1–2 weeks without advertising, the link
    only in your own channels.
-4. **Marketing** — after the first round of fixes: a week with no recurring failures, installation works without help,
+4. **Marketing** (`10`) — after the first round of fixes: a week with no recurring failures, installation works without help,
    the product survives external updates.
 5. If every version triggers warnings (unsigned code) — **fewer, larger releases**.
 

@@ -13,7 +13,7 @@ have. Start with the core and grow by the principle "failure → rule or check".
 | **0. Choosing the idea** | Only this claude.ai Project with its instructions and knowledge. No repository yet |
 | **1. Prototype / pet project** | Repository; a 20–40 line `CLAUDE.md` (stack, commands, "do not touch", how to verify); contract template; `scripts/verify.sh` + `verify.steps.sh` (build + tests); `.claude/settings.json` (deny rules + the `guard-bash` and `protect-paths` hooks); GitHub rulesets if your plan provides them (`ops/apply-rulesets.ps1`); backup |
 | **2. Serious project** | + a reviewer in a separate session (spec-checker + code-reviewer); two sessions per task (`prj-task`/`prj-ship` skills); Stop hook; feature map; ratchet; ADRs; metrics (`scripts/metrics.sh`); if unattended sessions run on your own machine rather than in the cloud — `.devcontainer/` |
-| **3. Startup heading to launch** | + bug-hunter and UI critic; quality bar; CI on every PR (`.github/workflows/ci.yml`); a bus between chats (if there is more than one chat, `scripts/escalate.sh`); reviewer evals (`harness-evals/`, `scripts/run-evals.sh`); when needed — parallel tasks in worktrees (only when speed is the bottleneck); scouting; a morning background step; strict build; security audit |
+| **3. Startup heading to launch** | + bug-hunter and UI critic; quality bar; CI on every PR (`.github/workflows/ci.yml`); a bus between chats (if there is more than one chat, `scripts/escalate.sh`); reviewer evals (`harness-evals/`, `scripts/run-evals.sh`); when needed — parallel tasks in worktrees (only when speed is the bottleneck); scouting; a morning background step; strict build; security audit; a plan for the first users (`10`) |
 
 ## Roles
 
@@ -130,6 +130,7 @@ script checks the hashes, runs the checks and commits; the owner pushes with a s
 | CI | `.github/workflows/ci.yml` |
 | Server-side protection | `ops/rulesets/*.json` + `ops/apply-rulesets.ps1` (`08` "Layers of restriction") |
 | Other agents | `AGENTS.md` — how Codex/Cursor use the same harness |
+| Owner's cheat sheet | `OWNER.md` — where things are and what to write where after a break; no keys |
 
 Hooks and scripts are bash: cloud sessions run Linux, and on Windows Claude Code already works through Git Bash. They
 need `git` and `jq` or `python3`; without them the hooks block the action (an extra stop is better than a miss). An

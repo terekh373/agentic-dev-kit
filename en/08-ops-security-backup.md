@@ -79,10 +79,31 @@ Secrets:
 - **Key injection by a gateway** (the agent calls a proxy, the proxy adds the key) is the next level, if the agent
   needs an external API with a paid key. For a single owner, a test key with a spend limit at the provider is usually
   enough.
+- **Do not keep keys in notes, chats or project files:** notes sync to the cloud and chats stay in the history. A key
+  belongs in a password manager; the cheat sheet (`OWNER.md`) holds only the name of the entry.
 - A key leaked — revoke it first, investigate later; an entry in `01` and a check that would have caught it.
 
 Network: a new domain in `allowlist.txt` is an owner's patch with a reason. A request that hits the allowlist is not
 worked around by the agent — it goes into the report.
+
+## A second AI service or agent
+
+When you add a second model or another agent, the harness stays the same: the contract, the gate, the reviewers, the
+protected paths (`repo-template/AGENTS.md`). Before the first run, check:
+
+- **What goes to the provider.** Everything the agent has read: files, command output, the conversation. A "we do not
+  store data" promise is a contract term you cannot verify. A reseller passes the request on, so read both sets of
+  terms. Give it a module with a contract, not the whole repository; no secrets or client data, including in the git
+  history.
+- **The agent's permissions.** Defaults and rule order differ between agents: in Claude Code `deny` always wins, in
+  OpenCode [the last matching rule does](https://opencode.ai/docs/permissions/), so a broad allow at the end of the list
+  cancels the denies above it. A trial before work: ask it to create a file and run a harmless command — it should ask
+  both times. A "no questions" mode only in isolation.
+- **Money.** A separate key with a spend limit, small top-ups; the plan allows commercial use.
+- **Code.** Before merging, look separately at changes to tests, scripts and project files, new dependencies, network
+  calls and process launches.
+- **Before selling the product:** check the licenses of dependencies, keep a copy of the service's terms as of the date
+  of the work; rights to AI-written code and liability for vulnerabilities are questions for a lawyer.
 
 ## Product security
 - Network — HTTPS only; redirects handled manually where it matters.

@@ -15,7 +15,8 @@ The Project documents hold a distillation of a previous large project (app + web
 `01-lessons.md` (lessons learned → rules), `02-operating-system.md` (how work with agents is organized),
 `03-task-contracts.md`, `04-reviewers-and-checks.md`, `05-quality-bar-ui-web.md` (anti-AI-look, copy, motion,
 accessibility, security, legal), `06-product-and-launch.md`, `07-tokens-speed-tools.md`,
-`08-ops-security-backup.md`, `09-ideas-log.md` (what has already been considered — do not reconsider it).
+`08-ops-security-backup.md`, `09-ideas-log.md` (what has already been considered — do not reconsider it),
+`10-growth.md` (first users and marketing — open it closer to launch).
 Rely on them; do not re-ask what has been decided. If my new idea is already in `09-ideas-log.md`, state the decision
 and its reason instead of starting the discussion from scratch. Carry rules into a new repository only as far as the
 project's current size needs (the "Where to start" table in `02-operating-system.md`); the rest — as failures happen.

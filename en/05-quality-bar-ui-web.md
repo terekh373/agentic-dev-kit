@@ -178,6 +178,28 @@ Each item — OK / violation (where) / not applicable:
 - Before the announcement — one run of an autonomous pentest (for example, shannon or strix) against your own domain;
   a HIGH is a task before launch.
 
+### Website checklist before publishing
+
+Can be checked by a script (the "[auto]" mark appears once the check actually works, §0):
+- Your own 404 page with a way back, and the server really returns status 404.
+- Every page has its own `<title>` and `description`; the social image and text (`og:*`), favicon and `lang` are set.
+- `sitemap.xml` and `robots.txt` are in place. A page that must stay out of search is closed with `noindex` or a
+  password: `robots.txt` is not meant for that
+  ([Google](https://developers.google.com/search/docs/crawling-indexing/robots/intro)).
+- Meaningful images have `alt`, decorative ones have it empty; no broken internal links.
+- Forms can be completed from the keyboard, every field has a label, errors are written as text next to the field.
+
+By eye:
+- Who is responsible for the site and how to reach them. If there are payments — refund terms before the "Pay" button.
+- A form asks only for what is needed. Newsletter consent is a separate checkbox, off by default.
+- Every third-party embed (video, map, widget, font) is needed and named in the Privacy policy; otherwise remove it.
+- Rights to all images, fonts and icons are confirmed.
+- After a form or a payment it is clear what happened and what comes next. Promise a response time only if you keep it.
+- No unsupported claims and no borrowed or made-up testimonials.
+
+For a local business only: a map and directions, opening hours, LocalBusiness markup, a team photo. An online product
+does not need these.
+
 ## 10. Instructions and help
 
 - A section starts with the **symptom**: in the user's words or the exact window text — people search for their error.
@@ -205,4 +227,11 @@ Each item — OK / violation (where) / not applicable:
 - Colors with AA contrast; one that fails is replaced by the nearest passing one, and this is noted in the PR.
 - Figures for versions, sizes, dates and hashes — tabular figures.
 - The main visual — real screenshots of the product, no foreign material.
+- **The logo comes in four versions:** primary (mark + name), secondary (another layout, for example stacked), name
+  only, mark only. Each in SVG, in a single color, and on dark and light backgrounds; the mark reads at 16 px.
+- **The name is checked before the design:** the domain and handles are free, trademark registers and search show
+  nothing similar in the same field, it has no bad meaning in the product's languages. Do not trust an AI's story about
+  a word's origin or "no such company exists" without checking.
+- **One brand for several products:** "<Brand> for <task>", a shared site with sections. A separate name only for a
+  cheaper line (`09`). Someone else's trademark in the name is a question for a lawyer.
 - Tone: confident, short, no pathos; we speak in facts.

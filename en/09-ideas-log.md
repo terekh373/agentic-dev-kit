@@ -4,6 +4,9 @@ Everything the owner brought in during the original project (videos, articles, s
 If a new idea is already here — first apply the decision and its reason instead of discussing it from scratch. New
 ideas are added here.
 
+When you save a link to a video or a post, add one line right away: **what exactly to take from it**. A month later a
+link without a caption is useless: out of about thirty such links almost nothing could be recovered.
+
 ## Taken (and why)
 
 | Idea | What we took |
@@ -28,6 +31,12 @@ ideas are added here.
 | GitHub backup | Three copies, a mirror, exporting the bus, protection from force push (`08`) |
 | Disabling unneeded connectors in agent sessions | `disableClaudeAiConnectors` + denying connector tools |
 | Islo (islo.dev) — a "Software Factories" platform: isolated microVMs, a secrets gateway, deterministic step chains, audit, spend limits | Not the platform itself (enterprise, overkill for a single owner), but the ideas: a devcontainer with a closed network, narrow tokens and a deny on reading secrets (`08` "Isolation and secrets"), a task budget and metrics (`04` "Metrics"), parallel tasks in worktrees (`02`). Revisit the platform if a team appears or a client needs an audit trail |
+| "Places to get your first 100 users" (a list of 17 platforms) | A table of platforms with their rules, the order and the metric (`10`) |
+| "20 things to add to your site before launching" and a legal checklist for a site (two videos) | The publishing checklist (`05` §9). A map, directions and a team photo — for a local business only |
+| Social media ideas: testing the opening of a video, pinned posts, teasers, a link for a word in the comments | `10` "Social media", with honesty conditions |
+| "The action taker beats the perfectionist" | The beta date is set with the scope: cut scope, do not move the date (`06`) |
+| "4 types of logos for a brand" | `05` §11 |
+| An early app roadmap: settings, errors and logs first, features later | `06` "The app's foundation" |
 
 ## Deferred (with a condition for revisiting)
 
@@ -46,6 +55,7 @@ ideas are added here.
 | Exporting and importing settings as a text code | R1/R2, cheap |
 | Sounds on the website | Off by default; at most quiet feedback sounds, off by default |
 | Multi-provider (several AI subscriptions under one dispatcher) | If the limit becomes the main brake — first price out a higher plan |
+| Dubbing videos into many languages with AI | When a video has worked in one language and the product itself supports the others |
 
 ## Rejected (and why)
 
@@ -67,4 +77,8 @@ ideas are added here.
 | "The most powerful words" in prompts (swarm, compaction, model routing, RSI, spawn, self-healing, orchestrator, worktree, evals) | These are names of techniques; for us they work as rules and checks, not as words |
 | Code signing (in the original project) | The owner's decision not to sign; the price is the OS security warning for every version |
 | The hosting provider's analytics beacon | Conflicted with the CSP and Privacy policy |
+| Google Analytics from "before launch" checklists | Analytics is server-side only (`05` §8) |
+| Rage bait, a strange tab left on screen "by accident", an AI child as a video host | Deception for reach: it brings the wrong people and contradicts "Honesty" (`06`) |
+| A ready-made "build the coolest website" prompt (gradients, blobs, glassmorphism, counters, three testimonials, three pricing tiers) | It is almost a full list of "made by AI" signs (`05` §1). Useful the other way round: as an eval case for `ui-critic` (`repo-template/harness-evals/README.md`) |
+| A huge open model on an ordinary PC, streamed from disk | By the author's own account, about half a minute per word fragment: a proof of concept, not a working tool |
 | A closed beta instead of a quiet open launch | A quiet open launch gives more feedback at the same risk |

@@ -20,7 +20,8 @@ without its specifics. Meant for a new claude.ai Project whose product idea has 
 | `07-tokens-speed-tools.md` | Project knowledge | Tokens, speed, limits, what worked and what did not, a filter for outside ideas |
 | `08-ops-security-backup.md` | Project knowledge | Boundaries, isolation and secrets, session and product security, accounts, environment, backup |
 | `09-ideas-log.md` | Project knowledge | Every idea that was considered: taken / deferred / rejected with a reason — so it is not discussed again |
-| `repo-template/` | Overlay onto `../repo-template/` | English versions of the template's Markdown files (`CLAUDE.md`, `AGENTS.md`, agents, skills, contract template, bus, feature map, restore guide, evals) |
+| `10-growth.md` | Project knowledge | The first 100 users: where to look, platform rules, social media, what to measure. A plan, not yet tested by a launch |
+| `repo-template/` | Overlay onto `../repo-template/` | English versions of the template's Markdown files (`CLAUDE.md`, `AGENTS.md`, agents, skills, contract template, bus, feature map, restore guide, evals, owner's cheat sheet) |
 
 The scripts, hooks, `.devcontainer/`, CI and the backup script live only in the root `repo-template/` and are shared by
 both languages. Their messages are in Russian; the hooks only need the agent to read them, and the scripts accept
@@ -30,7 +31,7 @@ English headings (`Status:`, `## ESCALATION`).
 
 1. claude.ai → Projects → **Create project**. A working name (you can change it later).
 2. Paste the contents of `project-instructions.md` into **Instructions** (the first comment line is optional).
-3. Upload `01`–`09` as Project knowledge. You do not need to upload `repo-template/` — it is needed once there is a
+3. Upload `01`–`10` as Project knowledge. You do not need to upload `repo-template/` — it is needed once there is a
    repository.
 4. First chat: "Let's choose an idea". The architect checks ideas against the table in `06-product-and-launch.md` (the
    core, whether agents can build it, other people's material, legal risks, where the interface is the trump card,

@@ -35,7 +35,8 @@ The documents are written in Russian (my working language); a full English trans
 | `07-tokens-speed-tools.md` | Token and time costs, what helped and what did not, a filter for new tools |
 | `08-ops-security-backup.md` | Session safety, secrets, environment, GitHub backup |
 | `09-ideas-log.md` | Every outside idea that was considered, with the decision and the reason |
-| `repo-template/` | A working harness for a new repository: `CLAUDE.md` skeleton and `AGENTS.md` (for Codex/Cursor), task template, safety hooks, implementation and gate skills, `scripts/verify.sh`, harness patches, escalation to the bus, task metrics, parallel worktrees, reviewer evals, CI, an isolated `.devcontainer/` with an egress allowlist, six agents, backup script |
+| `10-growth.md` | The first 100 users: where to look, platform rules, social media, what to measure. A plan, not yet tested by a launch |
+| `repo-template/` | A working harness for a new repository: `CLAUDE.md` skeleton and `AGENTS.md` (for Codex/Cursor), task template, safety hooks, implementation and gate skills, `scripts/verify.sh`, harness patches, escalation to the bus, task metrics, parallel worktrees, reviewer evals, CI, an isolated `.devcontainer/` with an egress allowlist, six agents, backup script, an owner's cheat sheet |
 
 The agents in `repo-template/.claude/agents/`:
 
@@ -74,7 +75,7 @@ Hooks and scripts in `repo-template/`:
 ## How to use it
 
 1. Put `project-instructions.md` (or `en/project-instructions.md`) into the instructions of a Claude Project and add
-   files `01`–`09` (or their versions from `en/`) as project knowledge.
+   files `01`–`10` (or their versions from `en/`) as project knowledge.
 2. When there is a repository, copy only what the current stage needs (the table in `02-operating-system.md`): a
    prototype starts with a 20–40 line `CLAUDE.md`, the task template, one verify command and a backup. Reviewers, the
    bus and the feature map come later, when a failure calls for them.
