@@ -36,5 +36,8 @@ headless (`claude -p`), the result goes to `.verify/evals.json`: `caught / misse
 `ERROR` (the run crashed, the limit ran out) is not a FAIL: repeat the run instead of drawing conclusions about the
 reviewer.
 
+`--model` changes the reviewer's own model. Its current definition is tested, even if the case comes from an old commit.
+`caught` means a FAIL verdict with `MARKER` in a blocking finding, not just somewhere in the text.
+
 Rule: a reviewer change is merged only if `missed` and `false_positive` did not grow compared to the previous run.
 What a reviewer consistently misses — turn it into a test or an analyzer (the ratchet).
