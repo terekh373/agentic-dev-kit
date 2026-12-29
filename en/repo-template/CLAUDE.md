@@ -82,6 +82,7 @@ owner, no repeats.
 - `<integration branch>` — integration; `<release branch>` — the owner's only. Force push and push to the release
   branch are blocked.
 - A commit = one logical change; the first line "Area: what was done", then why.
+- The author of commits, PRs and issues is the owner: no `Co-Authored-By`, "Generated with" or session links.
 - Tags: `ok/<ID>` — merged and green (a rollback point).
 - Push — only as a bare command `git push origin <branch or tag>` in its own call; on refusal — one retry, then
   ESCALATION.

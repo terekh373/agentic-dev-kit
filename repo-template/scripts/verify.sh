@@ -19,6 +19,8 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 
+# shellcheck source=/dev/null
+. "$ROOT/.claude/harness/config.sh"
 # shellcheck source=verify.steps.sh
 . "$ROOT/scripts/verify.steps.sh"
 

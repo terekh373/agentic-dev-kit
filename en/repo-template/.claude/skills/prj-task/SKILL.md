@@ -19,7 +19,8 @@ You are the implementation agent. The gate and the merge are done by another ses
 5. A risky task (threads/async, lifecycle, native calls, timers, external processes): fill in the "Plan" (≤ 20 lines)
    and have the `bug-hunter` subagent review the plan before the first code edit.
 6. A loop of small steps: edit → `scripts/verify.sh quick` → commit "Area: what was done". A red check — fix it; after
-   3 attempts on the same spot — ESCALATION.
+   3 attempts on the same spot — ESCALATION. What you tried and what failed — a line in the "Log": the next session does
+   not remember you and would walk into the same dead end.
 7. If the task changes a feature — update its file in `docs/features/`.
 8. The contract's budget (rounds, time) is used up — do not carry on silently: ESCALATION with what is left.
 9. At the end: `scripts/verify.sh full`; the "Handover to the gate" section; status `REVIEW`;

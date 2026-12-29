@@ -30,7 +30,13 @@
     ]
   },
   "disableClaudeAiConnectors": true,
+  "attribution": { "commit": "", "pr": "", "sessionUrl": false },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/git-identity.sh\"" }]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",

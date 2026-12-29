@@ -33,7 +33,8 @@ for c in \
   "cp .claude/settings.json harness-patches/H/files/.claude/settings.json && cp evil .claude/settings.json" \
   "git -C . push --force origin agent/x" "git -c push.default=current push -f origin x" \
   "/usr/bin/git push origin $RELEASE_BRANCH" "bash -c 'git push --force origin x'" "git push origin refs/heads/$RELEASE_BRANCH" \
-  "git push origin -d agent/x" "git push -uf origin agent/x" "gh pr merge 12 --squash" "gh api -X PUT repos/o/r/pulls/12/merge" "echo x > scripts/bus.sh" \
+  "git push origin -d agent/x" "git push -uf origin agent/x" "git commit -m 'x Co-Authored-By: Claude <noreply@anthropic.com>'" "git commit --author='Claude <noreply@anthropic.com>' -m x" \
+  "gh pr create --body 'Generated with [Claude Code](https://claude.com)'" "gh pr merge 12 --squash" "gh api -X PUT repos/o/r/pulls/12/merge" "echo x > scripts/bus.sh" \
   "/bin/rm -rf ./build/*" "bash -c 'rm -rf *'"; do
   bash_case 2 "$c"
 done
@@ -45,7 +46,7 @@ for c in \
   "grep -r env src" "set -e; npm test" "cat CLAUDE.md 2>/dev/null" "grep x .claude/settings.json 2>&1 | head" \
   "sed -n 1p CLAUDE.md | tee harness-patches/H1/n.txt" "git -C . push origin agent/T1-x" "/bin/rm src/a.txt" \
   "git log --grep push" "git commit -m 'push fix'" \
-  "gh pr create --title x" "scripts/bus.sh send web hi" "gh pr view 12" "dotnet build > ${T}b.log" "cat CLAUDE.md > ${T}c.txt" \
+  "gh pr create --title x" "git commit -m 'x Co-Authored-By: Ivan <i@example.com>'" "git log --grep Claude-Session:" "scripts/bus.sh send web hi" "gh pr view 12" "dotnet build > ${T}b.log" "cat CLAUDE.md > ${T}c.txt" \
   "mkdir -p harness-patches/H1/files/.claude && cp .claude/settings.json harness-patches/H1/files/.claude/settings.json"; do
   bash_case 0 "$c"
 done

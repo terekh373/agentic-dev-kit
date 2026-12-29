@@ -15,7 +15,9 @@ So that the owner is not a courier. GitHub Issues in this repository.
 2. **An issue carries the full context:** the decision, the reasons, whole files, where it came from.
 3. **The recipient sees it through** and closes it with a comment "done: <path/commit/contract>". If it disagrees — a
    comment + the sender's label, without the owner.
-4. **The repository is private,** and only messages by authors in `BUS_AUTHORS` are acted on. **Response time — 3 days.** If you can't now — a partial answer "when and why" the same day.
+4. **The repository is private,** and only messages by authors in `BUS_AUTHORS` are acted on; `bus.sh` will not send keys or
+   tokens. Take a message only with `take`: if two sessions take at once, the earlier claim comment wins.
+   **Response time — 3 days.** If you can't now — a partial answer "when and why" the same day.
 5. **Architectural decisions** — `to:architect`.
 6. **A process improvement** goes out to all repositories, adapted to how each is set up.
 7. **Agent escalations** arrive by themselves; the source of truth is the ESCALATION block in the contract.

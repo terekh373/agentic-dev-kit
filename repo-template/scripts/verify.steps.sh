@@ -2,7 +2,7 @@
 # Шаги проверки — заполнить по стеку. Каждый шаг: функция step_<имя>, код 0 PASS / 1 FAIL / 2 ENV (нет инструмента).
 # Новая проверка сначала должна упасть на старом коде (см. 04 «Правила проверок»).
 
-QUICK_STEPS=(protected build unit)
+QUICK_STEPS=(protected authorship build unit)
 FULL_STEPS=(harness features tests)
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "нет инструмента: $1"; return 2; }; }
@@ -13,6 +13,21 @@ step_protected() {
   local fp=".claude/harness/protected.sha256"
   [ -f "$fp" ] || { echo "нет $fp — защищённая зона не задана"; return 0; }
   sha256sum --check --quiet "$fp"
+}
+
+# Новые коммиты ветки — от имени владельца, без подписи Claude (настройка attribution + хук git-identity.sh).
+step_authorship() {
+  local base bad
+  base="$(git rev-parse -q --verify "origin/$INTEGRATION_BRANCH" || git rev-parse -q --verify "$INTEGRATION_BRANCH")" \
+    || { echo "нет ветки $INTEGRATION_BRANCH — сравнивать не с чем"; return 0; }
+  bad="$(git log --format='%h %an <%ae> | %cn <%ce> | %(trailers:separator=%x20)' "$base..HEAD" \
+    | grep -iE '@anthropic\.com|Claude-Session:')"
+  bad="$bad$(git log --format='%h %s' -i -E --grep='Generated with \[?Claude' "$base..HEAD")"
+  [ -z "$bad" ] && return 0
+  printf '%s\n' "$bad"
+  echo "Убери подпись из текста и перепиши автора: git rebase $INTEGRATION_BRANCH --exec 'git commit --amend --no-edit --reset-author'"
+  echo "Ветка уже на сервере — force push закрыт: запушь исправленное под новым именем agent/<ID>-<slug>-2."
+  return 1
 }
 
 step_build() {

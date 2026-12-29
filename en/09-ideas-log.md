@@ -38,6 +38,7 @@ link without a caption is useless: out of about thirty such links almost nothing
 | "The action taker beats the perfectionist" | The beta date is set with the scope: cut scope, do not move the date (`06`) |
 | "4 types of logos for a brand" | `05` §11 |
 | An early app roadmap: settings, errors and logs first, features later | `06` "The app's foundation" |
+| omaribrahim6/agent-comms: a task board for several agents in one GitHub issue | Claiming a task with a comment, where the lower id wins; refusing to send keys to the bus; writing failed attempts down for the next session. Not the board itself: our duty agent is started by a new issue, not a comment; a dashboard and a separate findings base are too much for one owner |
 
 ## Deferred (with a condition for revisiting)
 

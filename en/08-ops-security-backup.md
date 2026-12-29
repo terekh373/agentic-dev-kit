@@ -53,6 +53,8 @@ What to set and where:
   unsandboxed retry turned off — not in the project, so cloud sessions and Windows do not break.
 - **A machine for background runs:** `permissions.denyInsteadOfPrompting: true` (personal or managed settings only) — a
   permission request does not hang the session; it is denied and the agent escalates.
+- **A cloud session — with one repository.** With several, or in a thread inside a Claude Project, the repository's
+  `settings.json` is mostly not read: neither deny rules nor hooks. Give the duty agent exactly one repository.
 - **`.claude/settings.local.json`** accumulates "don't ask again" approvals. These are allow rules nobody reviewed: look
   through them once a month and remove what is not needed.
 

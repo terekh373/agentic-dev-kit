@@ -6,4 +6,6 @@ subagents. Equivalents for agents without these mechanisms:
   the steps;
 - a reviewer subagent → a separate agent run with the text of `.claude/agents/<name>.md` and a clean context;
 - Claude Code hooks do not work for you → run `scripts/verify.sh quick` yourself before every commit, and do not touch
-  the protected paths in `.claude/harness/protected-paths.txt`: CI and the zone fingerprint will catch a violation.
+  the protected paths in `.claude/harness/protected-paths.txt`: CI and the zone fingerprint will catch a violation;
+- the owner is the author of commits: at session start set `git config user.name` and `user.email` from
+  `.claude/harness/config.sh`, and do not add your own signature or co-authorship.

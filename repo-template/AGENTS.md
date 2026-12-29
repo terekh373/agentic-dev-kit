@@ -5,4 +5,6 @@
 - скилл `<prj>-task` / `<prj>-ship` → прочитай `.claude/skills/<prj>-task/SKILL.md` / `<prj>-ship/SKILL.md` и выполни шаги;
 - субагент-ревьюер → отдельный запуск агента с текстом из `.claude/agents/<имя>.md` и чистым контекстом;
 - хуки Claude Code у тебя не работают → перед каждым коммитом сам запускай `scripts/verify.sh quick`, а защищённые пути
-  из `.claude/harness/protected-paths.txt` не трогай: CI и отпечаток зоны поймают нарушение.
+  из `.claude/harness/protected-paths.txt` не трогай: CI и отпечаток зоны поймают нарушение;
+- автор коммитов — владелец: в начале сессии `git config user.name` и `user.email` из `.claude/harness/config.sh`, свою
+  подпись и соавторство не добавляй.

@@ -139,7 +139,7 @@ script checks the hashes, runs the checks and commits; the owner pushes with a s
 
 | Part | File in the template |
 |---|---|
-| Hooks | `.claude/settings.json`, `tests/harness/test-hooks.sh` (hook regression, the `harness` step of the full check), `.claude/hooks/guard-bash.sh` (force push, push to the release branch, deleting tags and other people's branches, risky `rm`, reading secrets, `curl \| sh`, editing the harness through the shell), `protect-paths.sh` (Edit/Write against `protected-paths.txt`), `stop-verify.sh` (quick check before the end of a turn on an `agent/*` branch) |
+| Hooks | `.claude/settings.json`, `tests/harness/test-hooks.sh` (hook regression, the `harness` step of the full check), `.claude/hooks/guard-bash.sh` (force push, push to the release branch, deleting tags and other people's branches, risky `rm`, reading secrets, `curl \| sh`, editing the harness through the shell), `protect-paths.sh` (Edit/Write against `protected-paths.txt`), `git-identity.sh` (the author name at session start), `stop-verify.sh` (quick check before the end of a turn on an `agent/*` branch) |
 | Harness settings | `.claude/harness/config.sh` (branches, bus, round limit), `protected-paths.txt` |
 | Skills | `.claude/skills/prj-task/`, `prj-ship/`, `prj-duty/` — rename to `<project>-task` / `-ship` / `-duty` |
 | Verify script | `scripts/verify.sh` (lock, JSON, history) + `scripts/verify.steps.sh` (steps for your stack) |
@@ -185,6 +185,9 @@ Rules:
 - `agent/<ID>-<slug>` — the task branch; `ok/<ID>` — merged and green (a rollback point); `ready/<ID>` — a parallel
   track ready for integration.
 - A commit = one logical change; the first line "Area: what was done", then why.
+- **The owner is the author of everything,** with no Claude signature or co-authorship. Three layers hold it: `attribution`
+  in `settings.json` (signatures and the session link), the `git-identity.sh` hook (the name from `config.sh`: the cloud
+  commits as Claude by default), and the `authorship` verify step, which also catches sessions where hooks did not load (`08`).
 - Force push, push to the release branch, deleting tags and other people's branches are blocked by a hook.
 - `origin` with two `pushurl`s — GitHub and a local bare backup (`08`).
 - Push — as a bare command in its own call.

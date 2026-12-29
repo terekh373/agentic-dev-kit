@@ -134,7 +134,7 @@
 
 | Часть | Файл в шаблоне |
 |---|---|
-| Хуки | `.claude/settings.json`, `tests/harness/test-hooks.sh` (регрессия хуков, шаг `harness` полной проверки), `.claude/hooks/guard-bash.sh` (force push, push в релизную, удаление меток и чужих веток, опасное `rm`, чтение секретов, `curl \| sh`, правка харнесса через shell), `protect-paths.sh` (Edit/Write по `protected-paths.txt`), `stop-verify.sh` (быстрая проверка перед концом хода на ветке `agent/*`) |
+| Хуки | `.claude/settings.json`, `tests/harness/test-hooks.sh` (регрессия хуков, шаг `harness` полной проверки), `.claude/hooks/guard-bash.sh` (force push, push в релизную, удаление меток и чужих веток, опасное `rm`, чтение секретов, `curl \| sh`, правка харнесса через shell), `protect-paths.sh` (Edit/Write по `protected-paths.txt`), `git-identity.sh` (имя автора в начале сессии), `stop-verify.sh` (быстрая проверка перед концом хода на ветке `agent/*`) |
 | Настройки харнесса | `.claude/harness/config.sh` (ветки, шина, лимит кругов), `protected-paths.txt` |
 | Скиллы | `.claude/skills/prj-task/`, `prj-ship/`, `prj-duty/` — переименовать в `<проект>-task` / `-ship` / `-duty` |
 | Скрипт проверки | `scripts/verify.sh` (замок, JSON, история) + `scripts/verify.steps.sh` (шаги под стек) |
@@ -176,6 +176,9 @@
 - `agent/<ID>-<slug>` — ветка задачи; `ok/<ID>` — влито и зелёное (точка отката); `ready/<ID>` — параллельный трек
   готов к интеграции.
 - Коммит = одна смысловая правка; первая строка «Область: что сделано», дальше — почему.
+- **Автор всего — владелец,** без подписи и соавторства Claude. Держат три слоя: `attribution` в `settings.json` (подписи
+  и ссылка на сессию), хук `git-identity.sh` (имя из `config.sh`: облако по умолчанию коммитит как Claude), шаг проверки
+  `authorship` — он же ловит сессии, где хуки не загрузились (`08`).
 - Force push, push в релизную ветку, удаление меток и чужих веток блокируются хуком.
 - `origin` с двумя `pushurl` — GitHub и локальный bare-бэкап (`08`).
 - Push — голой командой отдельным вызовом.

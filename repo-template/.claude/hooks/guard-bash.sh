@@ -36,6 +36,11 @@ fi
 re="gh${S}+(pr${S}+merge|api${S}[^;&|]*pulls/[0-9]+/merge)"
 [[ "$c" =~ $re ]] && block "влитие PR — только владелец"
 
+# --- подпись ИИ в коммите, PR, issue ---
+re="(git${S}([^;&|]*${S})?commit|gh${S}+(pr|issue|release|api))${S}"
+re2='(@anthropic\.com|Claude-Session:|Generated with \[?Claude)'
+[[ "$c" =~ $re ]] && [[ "$c" =~ $re2 ]] && block "подпись Claude: коммиты и PR — от имени владельца, без соавторства и ссылок на сессию"
+
 # --- прочий git ---
 re="${S}--no-verify"
 [[ "$c" =~ $re ]] && block "--no-verify (обход проверок git)"
